@@ -17,7 +17,7 @@ struct producto {
 };
 
 // PERMITE QUE SOLO PUEDA LEER NUMEROS ENTEROS, MAS NO CARACTERES
-int leer_numero_catalogo() {
+int leer_numero_cat() {
     int numero;
 
     cin >> numero;
@@ -33,7 +33,7 @@ int leer_numero_catalogo() {
 }
 
 // PERMITE QUE SOLO PUEDA LEER DECIMALES, MAS NO CARACTERES
-float leer_decimal_catalogo() {
+float leer_decimal_cat() {
     float numero;
 
     cin >> numero;
@@ -48,15 +48,6 @@ float leer_decimal_catalogo() {
     return numero;
 }
 
-// PERMITE CONFIRMAR ANTES DE REALIZAR UNA ACCION EN EL CATALOGO
-bool pedir_confirmacion_catalogo(char respuesta) {
-    if (respuesta == 'S' || respuesta == 's') {
-        return true;
-    }
-
-    return false;
-}
-
 // PERMITE CALCULAR EL VALOR DEL PRODUCTO SIN IGV (18%)
 float calcular_valor_sin_igv(float precio) {
     float base;
@@ -66,8 +57,8 @@ float calcular_valor_sin_igv(float precio) {
     return base;
 }
 
-// PERMITE CALCULAR EL IGV (18%) DE UN PRECIO DE VENTA
-float calcular_igv_producto(float precio) {
+// PERMITE CALCULAR EL IGV (18%) DEL PRECIO DE VENTA
+float calcular_igv(float precio) {
     float igv;
 
     igv = precio - calcular_valor_sin_igv(precio);
@@ -75,17 +66,26 @@ float calcular_igv_producto(float precio) {
     return igv;
 }
 
-// PERMITE VERIFICAR QUE EL PRECIO SEA POSITIVO Y VALIDO
+// PERMITE VERIFICAR QUE EL PRECIO SEA POSITIVO
 bool validar_precio_positivo(float precio) {
     if (precio <= 0) {
-        cout << "ERROR, INGRESE UN PRECIO MAYOR A CERO" << endl;
+        cout << "ERROR, INGRESAR UN PRECIO ADECUADO" << endl;
         return false;
     }
 
     return true;
 }
 
-// PERMITE VALIDAR QUE EL CODIGO DE BARRAS TENGA 8 DIGITOS NUMERICOS
+// PERMITE CONFIRMAR ANTES DE REALIZAR LAS ACCIONES DEL CATALOGO
+bool pedir_confirmacion_cat(char respuesta) {
+    if (respuesta == 'S' || respuesta == 's') {
+        return true;
+    }
+
+    return false;
+}
+
+// PERMITE VALIDAR QUE EL CODIGO DE BARRAS SEA ESCRITO Y CONTADO CORRECTAMENTE (8 DIGITOS)
 bool validar_codigo_barras(string codigo) {
     if (codigo.length() != 8) {
         return false;
@@ -101,7 +101,7 @@ bool validar_codigo_barras(string codigo) {
 }
 
 // PERMITE VALIDAR QUE LA DESCRIPCION NO ESTE VACIA
-bool validar_descripcion_producto(string descripcion) {
+bool validar_descripcion(string descripcion) {
     if (descripcion.length() == 0) {
         cout << "ERROR, LA DESCRIPCION NO PUEDE ESTAR VACIA" << endl;
         return false;
@@ -110,8 +110,8 @@ bool validar_descripcion_producto(string descripcion) {
     return true;
 }
 
-// PERMITE VERIFICAR SI EL CODIGO YA EXISTE EN EL CATALOGO
-bool existe_producto_codigo(const vector<producto> &catalogo, string codigo) {
+// PERMITE VERIFICAR SI EL CODIGO DE BARRAS YA EXISTE EN EL CATALOGO
+bool existe_codigo_en_catalogo(const vector<producto> &catalogo, string codigo) {
     int total = catalogo.size();
 
     for (int i = 0; i < total; i++) {
@@ -123,8 +123,8 @@ bool existe_producto_codigo(const vector<producto> &catalogo, string codigo) {
     return false;
 }
 
-// PERMITE BUSCAR EL INDICE DE UN PRODUCTO POR CODIGO DE BARRAS
-int buscar_indice_producto(const vector<producto> &catalogo, string codigo) {
+// PERMITE BUSCAR LA POSICION DE UN PRODUCTO POR CODIGO DE BARRAS
+int buscar_indice_por_codigo(const vector<producto> &catalogo, string codigo) {
     int total = catalogo.size();
 
     for (int i = 0; i < total; i++) {
@@ -137,7 +137,7 @@ int buscar_indice_producto(const vector<producto> &catalogo, string codigo) {
 }
 
 // PERMITE ELEGIR LA CATEGORIA DEL PRODUCTO
-string elegir_categoria_producto() {
+string pedir_categoria_producto() {
     int opcion;
 
     cout << "CATEGORIA DEL PRODUCTO:" << endl;
@@ -146,11 +146,11 @@ string elegir_categoria_producto() {
     cout << "3. LACTEOS" << endl;
     cout << "4. LIMPIEZA" << endl;
     cout << "SELECCIONE LA CATEGORIA: ";
-    opcion = leer_numero_catalogo();
+    opcion = leer_numero_cat();
 
     while (opcion < 1 || opcion > 4) {
         cout << "ERROR, SELECCIONE 1, 2, 3 o 4: ";
-        opcion = leer_numero_catalogo();
+        opcion = leer_numero_cat();
     }
 
     if (opcion == 1) {
@@ -165,7 +165,7 @@ string elegir_categoria_producto() {
 }
 
 // PERMITE ELEGIR LA UNIDAD DE MEDIDA DEL PRODUCTO
-string elegir_unidad_medida() {
+string pedir_unidad_medida() {
     int opcion;
 
     cout << "UNIDAD DE MEDIDA:" << endl;
@@ -173,11 +173,11 @@ string elegir_unidad_medida() {
     cout << "2. KILOGRAMO (kg)" << endl;
     cout << "3. LITRO (lt)" << endl;
     cout << "SELECCIONE LA UNIDAD: ";
-    opcion = leer_numero_catalogo();
+    opcion = leer_numero_cat();
 
     while (opcion < 1 || opcion > 3) {
         cout << "ERROR, SELECCIONE 1, 2 o 3: ";
-        opcion = leer_numero_catalogo();
+        opcion = leer_numero_cat();
     }
 
     if (opcion == 1) {
@@ -189,27 +189,27 @@ string elegir_unidad_medida() {
     return "lt";
 }
 
-// PERMITE ELEGIR EL CAMPO A MODIFICAR DE UN PRODUCTO
-int elegir_campo_edicion() {
+// PERMITE ELEGIR EL DATO A MODIFICAR DE UN PRODUCTO
+int pedir_campo_modificar() {
     int opcion;
 
-    cout << "CAMPO A EDITAR:" << endl;
+    cout << "DATO A MODIFICAR:" << endl;
     cout << "1. PRECIO DE VENTA" << endl;
     cout << "2. CATEGORIA" << endl;
     cout << "3. UNIDAD DE MEDIDA" << endl;
     cout << "4. DESCRIPCION" << endl;
-    cout << "SELECCIONE EL CAMPO: ";
-    opcion = leer_numero_catalogo();
+    cout << "SELECCIONE LA OPCION: ";
+    opcion = leer_numero_cat();
 
     while (opcion < 1 || opcion > 4) {
         cout << "ERROR, SELECCIONE 1, 2, 3 o 4: ";
-        opcion = leer_numero_catalogo();
+        opcion = leer_numero_cat();
     }
 
     return opcion;
 }
 
-// PERMITE REGISTRAR LOS DATOS DE UN NUEVO PRODUCTO
+// PERMITE REGISTRAR LOS DATOS DEL PRODUCTO
 void registrar_datos_producto(producto &p) {
     cout << "--- DATOS DEL PRODUCTO ---" << endl;
     cout << "CODIGO DE BARRAS (8 DIGITOS): ";
@@ -220,29 +220,29 @@ void registrar_datos_producto(producto &p) {
         cin >> p.codigo_de_barras;
     }
 
-    p.categoria = elegir_categoria_producto();
+    p.categoria = pedir_categoria_producto();
 
     cin.ignore(1000, '\n');
     cout << "DESCRIPCION DEL PRODUCTO: ";
     getline(cin, p.descripcion);
 
-    while (validar_descripcion_producto(p.descripcion) == false) {
+    while (validar_descripcion(p.descripcion) == false) {
         cout << "INGRESE DESCRIPCION DEL PRODUCTO: ";
         getline(cin, p.descripcion);
     }
 
-    p.unidad_medida = elegir_unidad_medida();
+    p.unidad_medida = pedir_unidad_medida();
 
     cout << "PRECIO DE VENTA (S/.): ";
-    p.precio_venta = leer_decimal_catalogo();
+    p.precio_venta = leer_decimal_cat();
 
     while (validar_precio_positivo(p.precio_venta) == false) {
         cout << "INGRESE PRECIO DE VENTA (S/.): ";
-        p.precio_venta = leer_decimal_catalogo();
+        p.precio_venta = leer_decimal_cat();
     }
 }
 
-// PERMITE MOSTRAR LA FICHA DE UN PRODUCTO
+// PERMITE MOSTRAR LA FICHA COMPLETA DE UN PRODUCTO
 void mostrar_producto(const producto &p) {
     cout << "       FICHA DE CATALOGO - PRODUCTO     " << endl;
     cout << "Codigo de Barras : " << p.codigo_de_barras << endl;
@@ -251,17 +251,17 @@ void mostrar_producto(const producto &p) {
     cout << "Unidad de Medida : " << p.unidad_medida << endl;
     cout << "Precio de Venta  : S/. " << fixed << setprecision(2) << p.precio_venta << endl;
     cout << "Valor sin IGV    : S/. " << fixed << setprecision(2) << calcular_valor_sin_igv(p.precio_venta) << endl;
-    cout << "IGV (18%)        : S/. " << fixed << setprecision(2) << calcular_igv_producto(p.precio_venta) << endl;
+    cout << "IGV (18%)        : S/. " << fixed << setprecision(2) << calcular_igv(p.precio_venta) << endl;
     cout << "----------------------------------------" << endl;
 }
 
-// PERMITE REALIZAR EL REGISTRO DE UN PRODUCTO EN EL CATALOGO
-bool ejecutar_registro_producto(vector<producto> &catalogo) {
+// PERMITE REALIZAR LA OPERACION DE REGISTRO EN EL CATALOGO
+bool ejecutar_registro(vector<producto> &catalogo) {
     producto p;
     registrar_datos_producto(p);
 
-    if (existe_producto_codigo(catalogo, p.codigo_de_barras) == true) {
-        cout << "ERROR, YA EXISTE UN PRODUCTO CON ESE CODIGO DE BARRAS" << endl;
+    if (existe_codigo_en_catalogo(catalogo, p.codigo_de_barras) == true) {
+        cout << "ERROR, EL CODIGO DE BARRAS YA EXISTE EN EL CATALOGO" << endl;
         return false;
     }
 
@@ -271,30 +271,30 @@ bool ejecutar_registro_producto(vector<producto> &catalogo) {
     cout << "CONFIRMAR SI REGISTRAR PRODUCTO O NO (S/N): ";
     cin >> caracter;
 
-    respuesta = pedir_confirmacion_catalogo(caracter);
+    respuesta = pedir_confirmacion_cat(caracter);
 
     if (respuesta == false) {
-        cout << "REGISTRO CANCELADO." << endl;
+        cout << "OPERACION DE REGISTRO CANCELADA." << endl;
         return false;
     }
 
     catalogo.push_back(p);
-    cout << "PRODUCTO REGISTRADO CORRECTAMENTE EN EL CATALOGO" << endl;
+    cout << "SE REGISTRO EL PRODUCTO EN EL CATALOGO CORRECTAMENTE" << endl;
     return true;
 }
 
-// PERMITE EDITAR UN PRODUCTO EXISTENTE DEL CATALOGO
-bool ejecutar_edicion_producto(vector<producto> &catalogo) {
+// PERMITE REALIZAR LA OPERACION DE MODIFICAR UN PRODUCTO
+bool ejecutar_modificacion(vector<producto> &catalogo) {
     if (catalogo.empty()) {
         cout << "ERROR, EL CATALOGO ESTA VACIO" << endl;
         return false;
     }
 
     string codigo;
-    cout << "INGRESE CODIGO DE BARRAS DEL PRODUCTO A EDITAR: ";
+    cout << "INGRESE CODIGO DE BARRAS A MODIFICAR: ";
     cin >> codigo;
 
-    int indice = buscar_indice_producto(catalogo, codigo);
+    int indice = buscar_indice_por_codigo(catalogo, codigo);
 
     if (indice == -1) {
         cout << "ERROR, PRODUCTO NO ENCONTRADO EN EL CATALOGO" << endl;
@@ -303,7 +303,7 @@ bool ejecutar_edicion_producto(vector<producto> &catalogo) {
 
     mostrar_producto(catalogo[indice]);
 
-    int campo = elegir_campo_edicion();
+    int campo = pedir_campo_modificar();
 
     bool respuesta;
     char caracter;
@@ -311,30 +311,30 @@ bool ejecutar_edicion_producto(vector<producto> &catalogo) {
     cout << "CONFIRMAR SI MODIFICAR PRODUCTO O NO (S/N): ";
     cin >> caracter;
 
-    respuesta = pedir_confirmacion_catalogo(caracter);
+    respuesta = pedir_confirmacion_cat(caracter);
 
     if (respuesta == false) {
-        cout << "EDICION CANCELADA." << endl;
+        cout << "OPERACION DE MODIFICACION CANCELADA." << endl;
         return false;
     }
 
     if (campo == 1) {
         float nuevo_precio;
         cout << "NUEVO PRECIO DE VENTA (S/.): ";
-        nuevo_precio = leer_decimal_catalogo();
+        nuevo_precio = leer_decimal_cat();
 
         while (validar_precio_positivo(nuevo_precio) == false) {
             cout << "NUEVO PRECIO DE VENTA (S/.): ";
-            nuevo_precio = leer_decimal_catalogo();
+            nuevo_precio = leer_decimal_cat();
         }
 
         catalogo[indice].precio_venta = nuevo_precio;
         cout << "PRECIO ACTUALIZADO CORRECTAMENTE" << endl;
     } else if (campo == 2) {
-        catalogo[indice].categoria = elegir_categoria_producto();
+        catalogo[indice].categoria = pedir_categoria_producto();
         cout << "CATEGORIA ACTUALIZADA CORRECTAMENTE" << endl;
     } else if (campo == 3) {
-        catalogo[indice].unidad_medida = elegir_unidad_medida();
+        catalogo[indice].unidad_medida = pedir_unidad_medida();
         cout << "UNIDAD DE MEDIDA ACTUALIZADA CORRECTAMENTE" << endl;
     } else {
         string nueva_desc;
@@ -342,7 +342,7 @@ bool ejecutar_edicion_producto(vector<producto> &catalogo) {
         cout << "NUEVA DESCRIPCION: ";
         getline(cin, nueva_desc);
 
-        while (validar_descripcion_producto(nueva_desc) == false) {
+        while (validar_descripcion(nueva_desc) == false) {
             cout << "NUEVA DESCRIPCION: ";
             getline(cin, nueva_desc);
         }
@@ -354,18 +354,18 @@ bool ejecutar_edicion_producto(vector<producto> &catalogo) {
     return true;
 }
 
-// PERMITE ELIMINAR UN PRODUCTO DEL CATALOGO
-bool ejecutar_eliminacion_producto(vector<producto> &catalogo) {
+// PERMITE REALIZAR LA OPERACION DE ELIMINAR UN PRODUCTO
+bool ejecutar_eliminacion(vector<producto> &catalogo) {
     if (catalogo.empty()) {
         cout << "ERROR, EL CATALOGO ESTA VACIO" << endl;
         return false;
     }
 
     string codigo;
-    cout << "INGRESE CODIGO DE BARRAS DEL PRODUCTO A ELIMINAR: ";
+    cout << "INGRESE CODIGO DE BARRAS A ELIMINAR: ";
     cin >> codigo;
 
-    int indice = buscar_indice_producto(catalogo, codigo);
+    int indice = buscar_indice_por_codigo(catalogo, codigo);
 
     if (indice == -1) {
         cout << "ERROR, PRODUCTO NO ENCONTRADO EN EL CATALOGO" << endl;
@@ -380,15 +380,15 @@ bool ejecutar_eliminacion_producto(vector<producto> &catalogo) {
     cout << "CONFIRMAR SI ELIMINAR PRODUCTO O NO (S/N): ";
     cin >> caracter;
 
-    respuesta = pedir_confirmacion_catalogo(caracter);
+    respuesta = pedir_confirmacion_cat(caracter);
 
     if (respuesta == false) {
-        cout << "ELIMINACION CANCELADA." << endl;
+        cout << "OPERACION DE ELIMINACION CANCELADA." << endl;
         return false;
     }
 
     catalogo.erase(catalogo.begin() + indice);
-    cout << "PRODUCTO ELIMINADO CORRECTAMENTE DEL CATALOGO" << endl;
+    cout << "SE ELIMINO EL PRODUCTO DEL CATALOGO CORRECTAMENTE" << endl;
     return true;
 }
 
@@ -423,7 +423,7 @@ void buscar_producto_por_codigo(const vector<producto> &catalogo) {
     cout << "\nIngrese el codigo de barras a buscar: ";
     cin >> codigo_buscado;
 
-    int indice = buscar_indice_producto(catalogo, codigo_buscado);
+    int indice = buscar_indice_por_codigo(catalogo, codigo_buscado);
 
     if (indice != -1) {
         cout << "\n[ENCONTRADO] ¡Producto localizado en el sistema!" << endl;
@@ -434,29 +434,29 @@ void buscar_producto_por_codigo(const vector<producto> &catalogo) {
 }
 
 // PERMITE FILTRAR PRODUCTOS POR CATEGORIA
-void filtrar_catalogo_categoria(const vector<producto> &catalogo) {
+void filtrar_por_categoria(const vector<producto> &catalogo) {
     if (catalogo.empty()) {
         cout << "\n[AVISO] El catalogo esta vacio." << endl;
         return;
     }
 
-    string categoria = elegir_categoria_producto();
+    string categoria = pedir_categoria_producto();
     int total = catalogo.size();
-    int encontrados = 0;
+    int contador = 0;
 
     cout << "\n--- PRODUCTOS EN CATEGORIA: " << categoria << " ---" << endl;
     for (int i = 0; i < total; i++) {
         if (catalogo[i].categoria == categoria) {
-            encontrados++;
-            cout << encontrados << ". " << catalogo[i].codigo_de_barras
+            contador++;
+            cout << contador << ". " << catalogo[i].codigo_de_barras
                  << " - " << catalogo[i].descripcion
                  << " (" << catalogo[i].unidad_medida << ")"
                  << " - S/. " << fixed << setprecision(2) << catalogo[i].precio_venta << endl;
         }
     }
 
-    if (encontrados == 0) {
-        cout << "[AVISO] No hay productos en esa categoria." << endl;
+    if (contador == 0) {
+        cout << "[AVISO] No hay productos registrados en esa categoria." << endl;
     }
 }
 
@@ -475,28 +475,28 @@ float porcentaje_categoria(const vector<producto> &catalogo, string categoria) {
         }
     }
 
-    float resultado;
-    resultado = ((static_cast<float>(contador)) / total) * 100;
+    float resultado_porcentaje;
+    resultado_porcentaje = ((static_cast<float>(contador)) / total) * 100;
 
-    return resultado;
+    return resultado_porcentaje;
 }
 
-// FUNICION PRINCIPAL DE OPERACION DE CATALOGO
+// LA PRINCIPAL DE ESTE MODULO
 bool estado_operacion_catalogo(vector<producto> &catalogo, int tipo_operacion) {
     switch (tipo_operacion) {
         case 1: {
             bool registro;
-            registro = ejecutar_registro_producto(catalogo);
+            registro = ejecutar_registro(catalogo);
             return registro;
         }
         case 2: {
-            bool edicion;
-            edicion = ejecutar_edicion_producto(catalogo);
-            return edicion;
+            bool modificacion;
+            modificacion = ejecutar_modificacion(catalogo);
+            return modificacion;
         }
         case 3: {
             bool eliminacion;
-            eliminacion = ejecutar_eliminacion_producto(catalogo);
+            eliminacion = ejecutar_eliminacion(catalogo);
             return eliminacion;
         }
         default: {
@@ -504,11 +504,6 @@ bool estado_operacion_catalogo(vector<producto> &catalogo, int tipo_operacion) {
             return false;
         }
     }
-}
-
-// LLAMADA DIRECTA DESDE MAIN PARA REGISTRAR UN PRODUCTO
-void registrar_producto(vector<producto> &catalogo) {
-    estado_operacion_catalogo(catalogo, 1);
 }
 
 #endif
